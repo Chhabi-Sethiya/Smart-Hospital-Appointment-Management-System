@@ -1,8 +1,8 @@
 import java.util.*;
 import java.util.function.*;
-import java.util.stream.*;
 
-public class DPM {
+
+public class DoctorPatientManagement {
 
     record Doctor(int id, String name , String specialization, int fee) {}
     record Patient(int id, String name, String phone) {}

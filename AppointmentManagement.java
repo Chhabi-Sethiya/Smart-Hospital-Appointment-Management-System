@@ -2,7 +2,7 @@ import java.util.*;
 import java.time.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class AM {
+public class AppointmentManagement {
 
     record Appointment(
         int appointmentId,
@@ -26,11 +26,11 @@ public class AM {
         String date,
         String time) {
 
-    Optional<DPM.Patient> patient =
-            DPM.findPatientById(patientId);
+    Optional<DoctorPatientManagement.Patient> patient =
+            DoctorPatientManagement.findPatientById(patientId);
 
-    Optional<DPM.Doctor> doctor =
-            DPM.findDoctorById(doctorId);
+    Optional<DoctorPatientManagement.Doctor> doctor =
+            DoctorPatientManagement.findDoctorById(doctorId);
 
     if (patient.isEmpty()) {
         System.out.println("Invalid Patient ID!");

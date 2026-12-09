@@ -2,12 +2,12 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.*;
 
-public class HA {
+public class HospitalAnalytics {
 
     
     public static void displayHospitalReport() {
 
-        List<AM.Appointment> appointments = AM.appointments;
+        List<AppointmentManagement.Appointment> appointments = AppointmentManagement.appointments;
         long totalAppointments = appointments.size();
         long bookedAppointments = appointments.stream() 
                                   .filter(a -> a.status().equals("BOOKED"))
@@ -18,7 +18,7 @@ public class HA {
 
         int totalRevenue = appointments.stream()
                 .filter(a -> a.status().equals("BOOKED"))
-                .mapToInt(AM.Appointment::fee)
+                .mapToInt(AppointmentManagement.Appointment::fee)
                 .sum();
 
         System.out.println("\n========== HOSPITAL REPORT ==========");
@@ -30,7 +30,7 @@ public class HA {
         
         var doctorCounts = appointments.stream()
                 .collect(Collectors.groupingBy(
-                        AM.Appointment::doctorName,
+                        AppointmentManagement.Appointment::doctorName,
                         Collectors.counting()
                 ));
 
@@ -49,7 +49,7 @@ public class HA {
 
         var groupedAppointments = appointments.stream()
                 .collect(Collectors.groupingBy(
-                        AM.Appointment::doctorName
+                        AppointmentManagement.Appointment::doctorName
                 ));
 
         if (groupedAppointments.isEmpty()) {
@@ -68,8 +68,8 @@ public class HA {
 
     public static void generateAsyncReport() {
 
-        List<AM.Appointment> appointments =
-                AM.appointments;
+        List<AppointmentManagement.Appointment> appointments =
+                AppointmentManagement.appointments;
 
         ExecutorService executor = Executors.newFixedThreadPool(2);
 
@@ -96,7 +96,7 @@ public class HA {
 
                 return appointments.stream()
                         .filter(a -> a.status().equals("BOOKED"))
-                        .mapToInt(AM.Appointment::fee)
+                        .mapToInt(AppointmentManagement.Appointment::fee)
                         .sum();
             };
 
